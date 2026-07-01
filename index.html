@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesh Payments · AE Sales Assignment</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --mesh-dark: #0a0e1a;
+    --mesh-navy: #111827;
+    --mesh-card: #161d2e;
+    --mesh-border: rgba(255,255,255,0.08);
+    --mesh-teal: #00d4aa;
+    --mesh-teal-dim: rgba(0,212,170,0.12);
+    --mesh-teal-glow: rgba(0,212,170,0.25);
+    --mesh-blue: #3b82f6;
+    --mesh-purple: #8b5cf6;
+    --mesh-text: #f1f5f9;
+    --mesh-muted: #94a3b8;
+    --mesh-subtle: #475569;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--mesh-dark); color: var(--mesh-text); line-height: 1.6; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--mesh-border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; color: var(--mesh-text); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-logo span { color: var(--mesh-teal); }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a { color: var(--mesh-muted); text-decoration: none; font-size: 0.8rem; font-weight: 500; padding: 0.35rem 0.75rem; border-radius: 6px; transition: all 0.2s; }
+  .nav-links a:hover { color: var(--mesh-text); background: var(--mesh-border); }
+  .nav-meta { font-size: 0.75rem; color: var(--mesh-subtle); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40%; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(0,212,170,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--mesh-teal-dim); border: 1px solid rgba(0,212,170,0.3);
+    color: var(--mesh-teal); font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800; letter-spacing: -0.04em; line-height: 1.05;
+    margin-bottom: 3rem; max-width: 800px;
+  }
+  .hero h1 em { font-style: normal; color: var(--mesh-teal); }
+  .hero-meta { display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mesh-subtle); margin-bottom: 0.25rem; }
+  .hero-meta-value { font-size: 0.95rem; font-weight: 600; color: var(--mesh-text); }
+
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mesh-teal); margin-bottom: 0.75rem; }
+  .section-title { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 0.5rem; }
+  .section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, var(--mesh-teal) 0%, transparent 60%); margin: 1.5rem 0 2.5rem; }
+
+  .card { background: var(--mesh-card); border: 1px solid var(--mesh-border); border-radius: 16px; padding: 2rem; transition: border-color 0.3s; }
+  .card:hover { border-color: rgba(0,212,170,0.25); }
+
+  .company-header { display: flex; align-items: flex-start; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .company-logo-box { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid var(--mesh-border); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .company-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .company-tagline { font-size: 0.85rem; color: var(--mesh-muted); }
+
+  .signal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+  .signal-item { background: rgba(0,0,0,0.3); border: 1px solid var(--mesh-border); border-radius: 10px; padding: 1rem; }
+  .signal-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mesh-subtle); margin-bottom: 0.3rem; }
+  .signal-value { font-size: 0.95rem; font-weight: 600; color: var(--mesh-text); }
+  .signal-value.highlight { color: var(--mesh-teal); }
+
+  .icp-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--mesh-teal-dim); border: 1px solid rgba(0,212,170,0.3); color: var(--mesh-teal); font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 100px; margin-bottom: 1rem; }
+
+  .reasoning-block { margin-top: 1.5rem; }
+  .reasoning-block p { color: var(--mesh-muted); font-size: 0.92rem; line-height: 1.75; margin-bottom: 0.75rem; }
+  .reasoning-block p strong { color: var(--mesh-text); font-weight: 600; }
+
+  .source-link { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--mesh-teal); font-size: 0.78rem; font-weight: 500; text-decoration: none; opacity: 0.8; transition: opacity 0.2s; }
+  .source-link:hover { opacity: 1; }
+
+  .contact-header { display: flex; align-items: flex-start; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--mesh-teal), var(--mesh-blue)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; flex-shrink: 0; color: #000; }
+  .contact-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .contact-role { font-size: 0.85rem; color: var(--mesh-muted); }
+  .contact-li { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--mesh-blue); font-size: 0.78rem; text-decoration: none; margin-top: 0.3rem; font-weight: 500; }
+
+  .why-block { margin: 1.5rem 0; }
+  .why-block p { color: var(--mesh-muted); font-size: 0.92rem; line-height: 1.75; margin-bottom: 0.75rem; }
+  .why-block p strong { color: var(--mesh-text); }
+
+  .outreach-steps { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .step { display: flex; gap: 1rem; align-items: flex-start; background: rgba(0,0,0,0.25); border: 1px solid var(--mesh-border); border-radius: 10px; padding: 1rem 1.25rem; }
+  .step-num { width: 28px; height: 28px; border-radius: 8px; background: var(--mesh-teal-dim); border: 1px solid rgba(0,212,170,0.3); color: var(--mesh-teal); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-text { font-size: 0.88rem; color: var(--mesh-muted); line-height: 1.6; }
+  .step-text strong { color: var(--mesh-text); font-weight: 600; display: block; margin-bottom: 0.15rem; }
+
+  .tools-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .tool-tag { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); color: #93c5fd; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 100px; }
+
+  .discovery-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .discovery-badge { display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3); color: #c4b5fd; font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 100px; }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: grid; grid-template-columns: 120px 1fr; gap: 0 1.5rem; }
+  .tl-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mesh-teal); padding: 1.5rem 0; text-align: right; border-right: 2px solid var(--mesh-border); padding-right: 1.5rem; position: relative; }
+  .tl-label::after { content: ''; position: absolute; right: -5px; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--mesh-teal); }
+  .tl-content { padding: 1.5rem 0; }
+  .tl-content h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .tl-content p { font-size: 0.87rem; color: var(--mesh-muted); line-height: 1.7; }
+
+  .pain-box { background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 0.75rem 0; }
+  .pain-box-title { font-size: 0.8rem; font-weight: 700; color: #fca5a5; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .pain-box p { font-size: 0.87rem; color: var(--mesh-muted); line-height: 1.7; }
+
+  .insight-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  @media(max-width:600px) { .insight-row { grid-template-columns: 1fr; } }
+  .insight-card { border-radius: 12px; padding: 1.25rem; background: rgba(0,0,0,0.25); border: 1px solid var(--mesh-border); }
+  .insight-card h5 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .insight-card.green h5 { color: var(--mesh-teal); }
+  .insight-card.yellow h5 { color: #fbbf24; }
+  .insight-card p { font-size: 0.84rem; color: var(--mesh-muted); line-height: 1.65; }
+
+  .workflow-steps { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+  .workflow-step { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.25rem; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--mesh-border); transition: border-color 0.3s; }
+  .workflow-step:hover { border-color: rgba(0,212,170,0.2); }
+  .workflow-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .workflow-icon.teal { background: var(--mesh-teal-dim); }
+  .workflow-icon.blue { background: rgba(59,130,246,0.1); }
+  .workflow-icon.purple { background: rgba(139,92,246,0.1); }
+  .workflow-step h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .workflow-step p { font-size: 0.84rem; color: var(--mesh-muted); line-height: 1.65; }
+
+  .tools-used-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
+  .tool-card { background: rgba(0,0,0,0.3); border: 1px solid var(--mesh-border); border-radius: 10px; padding: 1rem; text-align: center; transition: border-color 0.3s; }
+  .tool-card:hover { border-color: rgba(0,212,170,0.2); }
+  .tool-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .tool-card-name { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .tool-card-desc { font-size: 0.7rem; color: var(--mesh-subtle); line-height: 1.4; }
+
+  footer { border-top: 1px solid var(--mesh-border); padding: 2.5rem 2rem; text-align: center; color: var(--mesh-subtle); font-size: 0.8rem; }
+  footer a { color: var(--mesh-teal); text-decoration: none; }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#top">
+    <img src="https://meshpayments.com/wp-content/uploads/2026/05/logo-mesh-payments.svg" alt="Mesh Payments" style="height:28px; filter:brightness(0) invert(1);">
+  </a>
+  <div class="nav-links">
+    <a href="#target">Company</a>
+    <a href="#contact">Contact</a>
+    <a href="#discovery">Discovery</a>
+    <a href="#how">How I Worked</a>
+    <a href="#demo">Demo</a>
+  </div>
+  <div class="nav-meta">AE Sales Assignment</div>
+</nav>
+
+<div class="hero" id="top">
+  <h1>AE Sales Assignment<br><em>Startups</em></h1>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Candidate</div>
+      <div class="hero-meta-value">Rony Gilboa</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Date</div>
+      <div class="hero-meta-value">July 5th, 2026</div>
+    </div>
+<div class="hero-meta-item">
+      <div class="hero-meta-label">Scope</div>
+      <div class="hero-meta-value">Part 1 + Part 2</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<section id="target" class="fade-in">
+  <div class="section-eyebrow">Part 1 · Section 1</div>
+  <h2 class="section-title">Target Company</h2>
+  <div class="section-divider"></div>
+
+  <div class="card">
+    <div class="company-header">
+      <div class="company-logo-box">⬡</div>
+      <div>
+        <div class="company-name">Qodo</div>
+        <div class="company-tagline">AI Code Review Platform · Tel Aviv and New York</div>
+        <a href="https://www.calcalist.co.il/calcalistech/article/bkfvzx00obl" target="_blank" class="source-link" style="margin-top:0.4rem; display:inline-flex;">
+          Series B announcement · Calcalist ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="signal-grid">
+      <div class="signal-item"><div class="signal-label">Employees</div><div class="signal-value">~136</div></div>
+      <div class="signal-item"><div class="signal-label">Latest Round</div><div class="signal-value highlight">$70M Series B</div></div>
+      <div class="signal-item"><div class="signal-label">Total Raised</div><div class="signal-value highlight">$120M</div></div>
+      <div class="signal-item"><div class="signal-label">Round Date</div><div class="signal-value">March 2026</div></div>
+      <div class="signal-item"><div class="signal-label">Entities</div><div class="signal-value">IL + US</div></div>
+    </div>
+
+    <div class="icp-badge">✓ Strong Mesh ICP fit</div>
+
+    <div class="reasoning-block">
+      <p>I chose Qodo for two concrete reasons, not general ones. <strong>First, a fresh $70M Series B in March 2026</strong> is a clear signal of fast scaling, new budget allocation, and growing operational complexity across two entities. Companies at this exact moment are actively investing in operational infrastructure, that is the right window for Mesh.</p>
+      <p><strong>Second, a job posting.</strong> While researching their open roles, I found they are hiring for an Office and Operations Manager whose responsibilities explicitly include "Travel Oversight," specifically owning the relationship with their travel platform and travel agencies. That is a real signal: there is travel volume being spent today, managed by an ops generalist rather than a dedicated system.</p>
+      <p>This makes Qodo a precise ICP match: a fast-growing, multi-entity startup that just received a capital injection, is actively building operational infrastructure, and already has unmanaged travel spend that needs the kind of real-time control and visibility Mesh delivers end to end.</p>
+    </div>
+
+    <div style="margin-top:1.25rem;">
+      <a href="https://www.qodo.ai/careers/co/tel-aviv/C9.C66/office-operations-manager/all/" target="_blank" class="source-link">
+        Office and Operations Manager job posting, includes Travel Oversight ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="fade-in">
+  <div class="section-eyebrow">Part 1 · Section 2</div>
+  <h2 class="section-title">Relevant Contact</h2>
+  <div class="section-divider"></div>
+
+  <div class="card">
+    <div class="contact-header">
+      <div class="avatar">NA</div>
+      <div>
+        <div class="contact-name">Nevo Alva</div>
+        <div class="contact-role">SVP Operations and GM Israel · Qodo</div>
+        <a href="https://www.linkedin.com/in/nevoalva/" target="_blank" class="contact-li">View LinkedIn profile ↗</a>
+      </div>
+    </div>
+
+    <div class="why-block">
+      <p><strong>Why Nevo, not the CEO.</strong> As SVP Ops, Nevo owns how the company actually runs day to day: processes, budgets, performance, and cross-team coordination. Spend management and operational tooling land squarely in his lane. As GM Israel, he is also effectively running the local site, which makes him the natural decision maker for adopting a new platform like Mesh rather than someone focused purely on product or engineering.</p>
+      <p><strong>Why there is no Finance contact to go to instead.</strong> After searching LinkedIn thoroughly, I found no one at Qodo in a Finance role. My conclusion is that they work with an external accounting firm rather than an in-house finance team. I also checked their website and LinkedIn for open finance roles and found nothing, which supports that. That is actually a relevant signal for Mesh: with no internal finance ownership and a recent large capital injection, someone like Nevo is carrying the finance decision-making weight.</p>
+    </div>
+
+    <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--mesh-muted); margin-bottom:0.75rem;">How I'd reach out</div>
+    <div class="outreach-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Partner activation first</strong>Since Qodo likely works with an external accounting firm, I would identify who that firm is and activate our partner network. Mesh works with many bookkeeping and accounting partners across Israel, so there is a good chance we already have a direct relationship with them, which means a warm introduction is faster and more effective than cold outreach.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Direct phone call</strong>He is Israeli and accessible. There is no reason not to just pick up the phone.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>LinkedIn connection request</strong>Short, personalized note, not a pitch. Make it relevant to him specifically.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>Personal email</strong>Explain specifically why I am reaching out now, why it is relevant to Qodo at this moment (post-Series B, multi-entity, travel spend), and why Mesh.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--mesh-muted); margin-bottom:0.75rem;">Tools I'd use</div>
+    <div class="tools-row">
+      <span class="tool-tag">LinkedIn</span>
+      <span class="tool-tag">ZoomInfo</span>
+      <span class="tool-tag">Lusha</span>
+      <span class="tool-tag">Email</span>
+      <span class="tool-tag">Crunchbase</span>
+      <span class="tool-tag">SimilarWeb</span>
+    </div>
+  </div>
+</section>
+
+<section id="discovery" class="fade-in">
+  <div class="section-eyebrow">Part 1 · Section 3</div>
+  <h2 class="section-title">Discovery Conversation</h2>
+  <div class="section-divider"></div>
+
+  <div class="card">
+    <div class="discovery-meta">
+      <div class="discovery-badge">🎙 20-minute call</div>
+      <div class="discovery-badge" style="background:rgba(0,212,170,0.08); border-color:rgba(0,212,170,0.25); color:var(--mesh-teal);">✓ Existing Mesh customer</div>
+    </div>
+
+    <p style="font-size:0.92rem; color:var(--mesh-muted); line-height:1.75; margin-bottom:1.5rem;">
+      I spoke with <strong style="color:var(--mesh-text);">Michal Branch, Director of Finance at <a href="https://riverside.fm" target="_blank" style="color:var(--mesh-teal); text-decoration:none;">Riverside.fm</a></strong>, who is my sister-in-law. The fact that Riverside.fm is already a Mesh customer gave me a rare angle: I could explore both what life looked like before Mesh and where real friction still exists today, even after adoption.
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-label">Before<br>Mesh</div>
+        <div class="tl-content">
+          <h4>How expenses and cards were managed</h4>
+          <p>All corporate spend ran through two shared credit cards, one for the marketing team and one for the entire company. Anyone who needed to make a purchase would simply get the card details and charge it. Details were shared over Slack. There was no visibility into who made which transaction, no budget controls, and no way to know if someone was overspending. Invoices were collected manually by messaging employees on Slack and often never came back. Reconciliation happened after the fact, and everything was uploaded to NetSuite by hand, slow and prone to human error.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-label">With<br>Mesh</div>
+        <div class="tl-content">
+          <h4>How things work today</h4>
+          <p>Every employee who needs to make a purchase opens a Mesh card, goes through an approval flow, uses the card, and uploads the invoice. Finance sees the transaction with the invoice attached and books it directly. Full visibility and control over who spent what, spending limits enforced at the card level, and the NetSuite integration means transactions sync automatically. For travel, they use Navan for flights and hotels, and Mesh connects to Navan via API. That integration is still being set up.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-label">Still<br>Painful</div>
+        <div class="tl-content">
+          <h4>Real friction points today</h4>
+          <div class="pain-box">
+            <div class="pain-box-title">Entity mismatch in multi-entity flow</div>
+            <p>Riverside.fm operates across Israel, US, Canada and others. Each card must be opened from the correct entity for the expense to record properly. In practice, employees frequently open a card from the wrong entity, go through the full approval flow, and only when it reaches finance does anyone notice. At that point the card must be cancelled and reopened from the correct entity, restarting the entire approval process. There is no way to simply switch entities mid-flow.</p>
+          </div>
+          <div class="pain-box">
+            <div class="pain-box-title">FX cashback vs. conversion cost</div>
+            <p>Since they do not manage a shekel balance, the cashback they receive is lower than the conversion fees they pay, meaning they lose money on every foreign currency transaction.</p>
+          </div>
+          <div class="pain-box">
+            <div class="pain-box-title">Manual bank transfers at scale</div>
+            <p>Roughly 150 bank transfers per month totaling approximately $1M, with no approval flow, no integration between the bank and NetSuite, and everything coordinated over Slack and email. A perfect opportunity to introduce them to Mesh's Accounts Payable solution.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-row">
+      <div class="insight-card green">
+        <h5>What surprised me</h5>
+        <p>What surprised me most is that even though Riverside.fm is already a Mesh customer, there is a real upsell opportunity here. They have several pain points that I see no reason we cannot solve for them.</p>
+        <p style="margin-top:0.6rem;">The travel side is a bit more complex. But the entity permissions issue feels very solvable: perhaps when an employee opens a card, they could only be shown the entity that was pre-assigned to them, removing the error entirely at the source.</p>
+        <p style="margin-top:0.6rem;">And the biggest pain of all is the bank transfers. With our new Accounts Payable product, we can absolutely solve that for them.</p>
+      </div>
+      <div class="insight-card yellow">
+        <h5>What I'd do differently</h5>
+        <p>I would explore the Navan integration and travel per diem management earlier, and ask about vendor payments and bank transfers sooner. Asking specific scenario questions drove the most useful answers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="fade-in">
+  <div class="section-eyebrow">Part 1 · Section 4</div>
+  <h2 class="section-title">How I Worked</h2>
+  <div class="section-divider"></div>
+
+  <div class="card">
+    <div class="workflow-steps">
+      <div class="workflow-step">
+        <div class="workflow-icon teal">🔍</div>
+        <div>
+          <h4>Company Research</h4>
+          <p>Started with AI alongside Crunchbase to research Qodo's funding history, team size, and growth signals. Read articles online to get the full picture of their most recent funding round and what it means for their operational stage.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-icon teal">📋</div>
+        <div>
+          <h4>Job Posting Intelligence</h4>
+          <p>Went to Qodo's own careers page and reviewed open roles not for hiring trends, but as a signal source. Finding the Office and Operations Manager role with "Travel Oversight" in the responsibilities confirmed an active pain point that was not visible from funding data alone.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-icon blue">🔗</div>
+        <div>
+          <h4>Contact Mapping via LinkedIn</h4>
+          <p>Searched the Qodo employee directory for Finance roles, found none, which shaped the targeting decision. Identified Nevo Alva as the right person based on his SVP Ops and GM Israel dual mandate. In a real outbound scenario, I would use Lusha to pull his direct phone number.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-icon purple">🎨</div>
+        <div>
+          <h4>Output and Presentation</h4>
+          <p>Built the initial presentation structure in Canva, then brought the content into Claude to convert into a clickable HTML format so the final deliverable would be polished, interactive, and easy to navigate rather than static slides.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--mesh-muted); margin-bottom:1rem;">Tools used in this assignment</div>
+    <div class="tools-used-grid">
+      <div class="tool-card"><div class="tool-card-icon">🤖</div><div class="tool-card-name">Claude AI</div><div class="tool-card-desc">Research, structuring, HTML build</div></div>
+      <div class="tool-card"><div class="tool-card-icon">📊</div><div class="tool-card-name">Crunchbase</div><div class="tool-card-desc">Funding and growth signals</div></div>
+      <div class="tool-card"><div class="tool-card-icon">🔗</div><div class="tool-card-name">LinkedIn</div><div class="tool-card-desc">Contact mapping</div></div>
+      <div class="tool-card"><div class="tool-card-icon">📞</div><div class="tool-card-name">Lusha</div><div class="tool-card-desc">Direct contact data</div></div>
+      <div class="tool-card"><div class="tool-card-icon">📈</div><div class="tool-card-name">SimilarWeb</div><div class="tool-card-desc">Traffic and growth signals</div></div>
+      <div class="tool-card"><div class="tool-card-icon">🎨</div><div class="tool-card-name">Canva</div><div class="tool-card-desc">Presentation design</div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="demo" class="fade-in">
+  <div class="section-eyebrow">Part 2 · Demo</div>
+  <h2 class="section-title">Demo Slides</h2>
+  <div class="section-divider"></div>
+
+  <!-- SLIDE DECK -->
+  <div style="position:relative;">
+
+    <!-- Slide 1: The Hook -->
+    <div class="demo-slide active" id="slide-1">
+      <div class="slide-tag">Slide 1 of 6</div>
+      <div class="slide-inner" style="background: linear-gradient(135deg, #0a0e1a 0%, #111827 100%);">
+        <div class="slide-eyebrow">Opening — The Mirror Moment</div>
+        <h3 class="slide-title">Michal, you told me something that stuck with me.</h3>
+        <div class="slide-body">
+          <div class="slide-quote">"150 bank transfers a month. $1M. All manual. All on Slack."</div>
+          <p style="color:var(--mesh-muted); font-size:0.95rem; margin-top:1.5rem; line-height:1.75;">That is not just friction. That is risk. And it is the exact problem Mesh built its new Accounts Payable product to solve.</p>
+          <p style="color:var(--mesh-muted); font-size:0.95rem; margin-top:0.75rem; line-height:1.75;">You already use Mesh for cards and expenses. What I want to show you today is how we can close the last gap, vendor payments, without leaving the platform you already trust.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="demo-slide" id="slide-2">
+      <div class="slide-tag">Slide 2 of 6</div>
+      <div class="slide-inner">
+        <div class="slide-eyebrow">The Problem</div>
+        <h3 class="slide-title">What your AP process looks like today</h3>
+        <div class="slide-body">
+          <div class="pain-grid">
+            <div class="pain-card red">
+              <div class="pain-card-icon">📥</div>
+              <div class="pain-card-label">Invoice arrives</div>
+              <div class="pain-card-text">Via email, WhatsApp, Slack. No single entry point. Easy to lose.</div>
+            </div>
+            <div class="pain-card red">
+              <div class="pain-card-icon">✍️</div>
+              <div class="pain-card-label">Manual entry</div>
+              <div class="pain-card-text">Someone types it into NetSuite by hand. Slow, error-prone.</div>
+            </div>
+            <div class="pain-card red">
+              <div class="pain-card-icon">💬</div>
+              <div class="pain-card-label">Approval on Slack</div>
+              <div class="pain-card-text">No structured flow. Approvals get lost in threads. No audit trail.</div>
+            </div>
+            <div class="pain-card red">
+              <div class="pain-card-icon">🏦</div>
+              <div class="pain-card-label">Bank transfer</div>
+              <div class="pain-card-text">150 transfers a month. Each one done manually. $1M moving with no system.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: The Solution -->
+    <div class="demo-slide" id="slide-3">
+      <div class="slide-tag">Slide 3 of 6</div>
+      <div class="slide-inner">
+        <div class="slide-eyebrow">Mesh Accounts Payable</div>
+        <h3 class="slide-title">From invoice in, to payment out. No manual steps.</h3>
+        <div class="slide-body">
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div><strong>Invoice captured automatically</strong><br><span>Email, upload, or forward. AI reads and extracts the data. No typing.</span></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div><strong>Structured approval flow</strong><br><span>Defined by you. By entity, amount, vendor type. Full audit trail built in.</span></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div><strong>Payment executed</strong><br><span>Approved automatically. No bank portal. No manual wire. Mesh handles it.</span></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <div><strong>Synced to NetSuite</strong><br><span>Automatically. The same integration you already use for cards.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Stats -->
+    <div class="demo-slide" id="slide-4">
+      <div class="slide-tag">Slide 4 of 6</div>
+      <div class="slide-inner" style="background: linear-gradient(135deg, #0a0e1a 0%, #111827 100%);">
+        <div class="slide-eyebrow">Why it matters</div>
+        <h3 class="slide-title">The numbers speak for themselves</h3>
+        <div class="slide-body">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num">85%</div>
+              <div class="stat-label">Reduction in manual processing time</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">99%</div>
+              <div class="stat-label">AI-powered data accuracy at intake</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">60%</div>
+              <div class="stat-label">Lower operational AP costs</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">10x</div>
+              <div class="stat-label">Faster invoice processing, days to hours</div>
+            </div>
+          </div>
+          <p style="color:var(--mesh-muted); font-size:0.85rem; margin-top:1.5rem; text-align:center;">For Riverside.fm: 150 transfers a month at $1M becomes a 15-minute daily review, not a full-time job.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Why Mesh specifically -->
+    <div class="demo-slide" id="slide-5">
+      <div class="slide-tag">Slide 5 of 6</div>
+      <div class="slide-inner">
+        <div class="slide-eyebrow">The Mesh advantage</div>
+        <h3 class="slide-title">You already use Mesh. AP is the natural next step.</h3>
+        <div class="slide-body">
+          <div class="advantage-list">
+            <div class="advantage-item">
+              <div class="advantage-icon">🔗</div>
+              <div><strong>One platform, one source of truth</strong><br><span>Cards, expenses, travel, and now AP. Every transaction in one place, one audit trail, one NetSuite sync.</span></div>
+            </div>
+            <div class="advantage-item">
+              <div class="advantage-icon">🌍</div>
+              <div><strong>Multi-entity by design</strong><br><span>Each entity manages its own AP, its own approval chain, its own bank. IL, US, Canada. All under one roof.</span></div>
+            </div>
+            <div class="advantage-item">
+              <div class="advantage-icon">🤖</div>
+              <div><strong>AI at intake, not just reporting</strong><br><span>Mesh reads invoices before the workflow begins, catching errors, duplicates, and mismatches before they become problems.</span></div>
+            </div>
+            <div class="advantage-item">
+              <div class="advantage-icon">🔒</div>
+              <div><strong>Built-in fraud detection</strong><br><span>Every payment goes through compliance controls. No more $1M moving through a Slack thread with no checks.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Next Step -->
+    <div class="demo-slide" id="slide-6">
+      <div class="slide-tag">Slide 6 of 6</div>
+      <div class="slide-inner" style="background: linear-gradient(135deg, #0a0e1a 0%, #111827 100%); text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <div class="slide-eyebrow">Next Step</div>
+        <h3 class="slide-title" style="max-width:500px;">Michal, the infrastructure is already there.</h3>
+        <p style="color:var(--mesh-muted); font-size:0.95rem; max-width:480px; line-height:1.75; margin:1.25rem 0 2rem;">You are already on Mesh. Adding AP means zero new integrations, zero new vendors, and one less thing keeping you up at month-end.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <div class="next-step-card">
+            <div style="font-size:1.5rem; margin-bottom:0.5rem;">📅</div>
+            <div style="font-size:0.85rem; font-weight:700; margin-bottom:0.25rem;">Book a technical session</div>
+            <div style="font-size:0.78rem; color:var(--mesh-muted);">30 min with our AP specialist to map your current flow</div>
+          </div>
+          <div class="next-step-card">
+            <div style="font-size:1.5rem; margin-bottom:0.5rem;">🧪</div>
+            <div style="font-size:0.85rem; font-weight:700; margin-bottom:0.25rem;">Pilot with 10 vendors</div>
+            <div style="font-size:0.78rem; color:var(--mesh-muted);">Start small, prove the value, expand at your pace</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="slide-nav">
+      <button class="slide-btn" onclick="changeSlide(-1)">&#8592; Prev</button>
+      <div class="slide-dots" id="slide-dots"></div>
+      <button class="slide-btn" onclick="changeSlide(1)">Next &#8594;</button>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .demo-slide { display: none; }
+  .demo-slide.active { display: block; }
+  .slide-tag { font-size: 0.7rem; font-weight: 600; color: var(--mesh-subtle); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .slide-inner { background: var(--mesh-card); border: 1px solid var(--mesh-border); border-radius: 20px; padding: 2.5rem; min-height: 420px; }
+  .slide-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mesh-teal); margin-bottom: 0.75rem; }
+  .slide-title { font-size: clamp(1.3rem, 2.5vw, 1.9rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1.5rem; }
+  .slide-quote { background: var(--mesh-teal-dim); border-left: 3px solid var(--mesh-teal); border-radius: 0 10px 10px 0; padding: 1rem 1.5rem; font-size: 1.1rem; font-weight: 600; color: var(--mesh-text); font-style: italic; }
+  .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:600px) { .pain-grid { grid-template-columns: 1fr; } }
+  .pain-card { border-radius: 12px; padding: 1.25rem; }
+  .pain-card.red { background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); }
+  .pain-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .pain-card-label { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .pain-card-text { font-size: 0.8rem; color: var(--mesh-muted); line-height: 1.5; }
+  .flow-steps { display: flex; flex-direction: column; gap: 0; }
+  .flow-step { display: flex; gap: 1rem; align-items: flex-start; background: rgba(0,0,0,0.25); border: 1px solid var(--mesh-border); border-radius: 10px; padding: 1rem 1.25rem; }
+  .flow-step strong { color: var(--mesh-text); font-size: 0.9rem; display: block; margin-bottom: 0.2rem; }
+  .flow-step span { color: var(--mesh-muted); font-size: 0.82rem; line-height: 1.5; }
+  .flow-arrow { text-align: center; color: var(--mesh-teal); font-size: 1.2rem; margin: 0.3rem 0; }
+  .flow-num { width: 28px; height: 28px; border-radius: 8px; background: var(--mesh-teal-dim); border: 1px solid rgba(0,212,170,0.3); color: var(--mesh-teal); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+  .stat-card { background: rgba(0,212,170,0.06); border: 1px solid rgba(0,212,170,0.2); border-radius: 14px; padding: 1.5rem; text-align: center; }
+  .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--mesh-teal); letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.5rem; }
+  .stat-label { font-size: 0.78rem; color: var(--mesh-muted); line-height: 1.4; }
+  .advantage-list { display: flex; flex-direction: column; gap: 1rem; }
+  .advantage-item { display: flex; gap: 1rem; align-items: flex-start; background: rgba(0,0,0,0.2); border: 1px solid var(--mesh-border); border-radius: 10px; padding: 1rem 1.25rem; }
+  .advantage-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .advantage-item strong { color: var(--mesh-text); font-size: 0.88rem; display: block; margin-bottom: 0.2rem; }
+  .advantage-item span { color: var(--mesh-muted); font-size: 0.82rem; line-height: 1.5; }
+  .next-step-card { background: rgba(0,212,170,0.06); border: 1px solid rgba(0,212,170,0.2); border-radius: 14px; padding: 1.5rem; text-align: center; min-width: 180px; }
+  .slide-nav { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; }
+  .slide-btn { background: var(--mesh-card); border: 1px solid var(--mesh-border); color: var(--mesh-text); font-size: 0.85rem; font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+  .slide-btn:hover { border-color: var(--mesh-teal); color: var(--mesh-teal); }
+  .slide-dots { display: flex; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mesh-subtle); cursor: pointer; transition: all 0.2s; border: none; }
+  .dot.active { background: var(--mesh-teal); width: 20px; border-radius: 4px; }
+</style>
+
+<script>
+  var currentSlide = 1;
+  var totalSlides = 6;
+
+  function initDots() {
+    var container = document.getElementById('slide-dots');
+    container.innerHTML = '';
+    for (var i = 1; i <= totalSlides; i++) {
+      var btn = document.createElement('button');
+      btn.className = 'dot' + (i === 1 ? ' active' : '');
+      btn.setAttribute('data-slide', i);
+      btn.onclick = function() { goToSlide(parseInt(this.getAttribute('data-slide'))); };
+      container.appendChild(btn);
+    }
+  }
+
+  function goToSlide(n) {
+    document.getElementById('slide-' + currentSlide).classList.remove('active');
+    document.querySelectorAll('.dot')[currentSlide - 1].classList.remove('active');
+    currentSlide = n;
+    document.getElementById('slide-' + currentSlide).classList.add('active');
+    document.querySelectorAll('.dot')[currentSlide - 1].classList.add('active');
+  }
+
+  function changeSlide(dir) {
+    var next = currentSlide + dir;
+    if (next < 1) next = totalSlides;
+    if (next > totalSlides) next = 1;
+    goToSlide(next);
+  }
+
+  initDots();
+</script>
+
+<footer>
+  Prepared by <strong>Rony Gilboa</strong> · Mesh Payments AE Sales Assignment · July 2026
+  &nbsp;·&nbsp;
+  <a href="https://meshpayments.com" target="_blank">meshpayments.com</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
